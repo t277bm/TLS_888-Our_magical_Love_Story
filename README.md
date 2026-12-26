@@ -1,1 +1,9 @@
-# TLS_888-Our_magical_Love_Story
+# Our Magical Love Story 💗
+Загрузите `index.html`, `style.css`, `script.js` в корень репозитория.
+Затем GitHub → Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
+
+После публикации адрес будет:
+https://t277bm.github.io/TLS_888-Our_magical_Love_Story/
+
+Изображения сейчас демонстрационные. Замените ссылки на собственные фотографии, загрузив их в репозиторий (например, в папку `images/`) и изменив `src` в `index.html`.
+Для музыки добавьте свой аудиофайл с разрешением на использование под именем `music.mp3` в корень репозитория. На телефоне музыка запускается только после нажатия.
