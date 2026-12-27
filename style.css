@@ -167,3 +167,50 @@
 .month-text.month-quote{margin:26px auto 0}
 .lightbox video{max-width:94vw;max-height:86vh}
 .lightbox .close{position:absolute;top:14px;right:14px;border:0;border-radius:30px;padding:9px 14px;background:#fffafc;color:#a84f75;font:600 14px Manrope,sans-serif}
+/* Финальная заметка после нашей галереи */
+.year-note{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(64px,11vw,112px) 24px;
+  text-align:center;
+  background:linear-gradient(180deg,#fff8fb 0%,#fceaf1 48%,#fff8fb 100%);
+}
+.year-note:before,
+.year-note:after{
+  content:"";
+  display:block;
+  width:min(180px,42vw);
+  height:1px;
+  margin:0 auto;
+  background:linear-gradient(90deg,transparent,#d9a0b6,transparent);
+}
+.year-note-inner{
+  width:min(100%,620px);
+  margin:26px auto;
+}
+.year-note-flower,
+.year-note-heart{
+  display:block;
+  color:#d889a8;
+  font-family:"Cormorant Garamond",serif;
+  line-height:1;
+}
+.year-note-flower{
+  font-size:34px;
+  margin-bottom:22px;
+}
+.year-note-inner p{
+  margin:0 auto;
+  color:#916c7c;
+  font:italic clamp(20px,4.5vw,25px)/1.75 "Cormorant Garamond",serif;
+  text-wrap:pretty;
+}
+.year-note-heart{
+  font-size:32px;
+  margin-top:24px;
+}
+@media(max-width:480px){
+  .year-note{padding:58px 22px}
+  .year-note-inner{margin:22px auto}
+  .year-note-inner p{line-height:1.65}
+}
