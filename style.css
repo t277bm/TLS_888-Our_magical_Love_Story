@@ -1142,3 +1142,50 @@ html {
   letter-spacing: 1px;
 }
 
+/* Нежные падающие лепестки */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  display: block;
+  width: 11px;
+  height: 17px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #ffeaf2, #e9a5bf);
+  opacity: 0;
+  filter: drop-shadow(0 2px 3px #d58aa533);
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: .55;
+  }
+  85% {
+    opacity: .4;
+  }
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer {
+    display: none;
+  }
+}
+
+
+
