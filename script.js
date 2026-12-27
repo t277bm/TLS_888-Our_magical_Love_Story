@@ -112,3 +112,18 @@ if (noButton) {
   });
 }
 
+// Секретное послание для Саи
+const secretButton = document.querySelector('.secret-surprise');
+const secretMessage = document.querySelector('.secret-message');
+
+secretButton?.addEventListener('click', () => {
+  const isOpen = !secretMessage.hidden;
+
+  secretMessage.hidden = isOpen;
+  secretButton.setAttribute('aria-expanded', String(!isOpen));
+  secretButton.textContent = isOpen ? '♡' : '♥';
+});
+
+
+
+
