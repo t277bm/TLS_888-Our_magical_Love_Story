@@ -45,3 +45,36 @@ lightbox.addEventListener('close',()=>{
  player.pause();player.remove();closeButton.remove();big.style.display='';
  if(resumeMusic)audio.play();
 });
+
+// Финальный вопрос: показать номер и заставить «Нет» убегать
+const yesButton = document.querySelector('.answer-yes');
+const noButton = document.querySelector('.answer-no');
+const callCaption = document.querySelector('.call-caption');
+
+yesButton?.addEventListener('click', () => {
+  callCaption.hidden = false;
+});
+
+if (noButton) {
+  const moveNoButton = () => {
+    const maxX = Math.max(0, window.innerWidth - noButton.offsetWidth - 24);
+    const maxY = Math.max(0, window.innerHeight - noButton.offsetHeight - 24);
+
+    noButton.classList.add('is-running');
+    noButton.style.left = (12 + Math.random() * maxX) + 'px';
+    noButton.style.top = (12 + Math.random() * maxY) + 'px';
+  };
+
+  noButton.addEventListener('mouseenter', moveNoButton);
+
+  noButton.addEventListener('touchstart', e => {
+    e.preventDefault();
+    moveNoButton();
+  }, { passive: false });
+
+  noButton.addEventListener('click', e => {
+    e.preventDefault();
+    moveNoButton();
+  });
+}
+
