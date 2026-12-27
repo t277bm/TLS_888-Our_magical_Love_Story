@@ -910,3 +910,25 @@ footer {
 .clip.april video{aspect-ratio:9/16}
 .clip.june{width:100%;max-width:86%}
 .clip.june video{aspect-ratio:16/9;width:100%}
+/* Чуть компактнее фотографии в галерее */
+.collage {
+  width: 80%;
+  grid-auto-rows: clamp(38px, 9.8vw, 74px);
+}
+
+/* Фотографии отдельных глав */
+.visual.whole {
+  width: 82%;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 480px) {
+  .collage {
+    width: 84%;
+    grid-auto-rows: clamp(36px, 10vw, 72px);
+  }
+
+  .visual.whole {
+    width: 84%;
+  }
+}
