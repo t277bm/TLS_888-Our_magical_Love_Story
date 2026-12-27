@@ -932,3 +932,34 @@ footer {
     width: 84%;
   }
 }
+
+/* Финальные слова письма */
+.letter-card .final-words {
+  position: relative;
+  max-width: 90%;
+  margin: 32px auto 24px;
+  padding-top: 22px;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 5vw, 27px);
+  font-style: italic;
+  line-height: 1.6;
+  color: #a65b78;
+  text-shadow: 0 2px 12px rgba(166, 91, 120, 0.15);
+}
+
+.letter-card .final-words::before {
+  content: "♡";
+  display: block;
+  margin-bottom: 12px;
+  font-size: 25px;
+  color: #d58aa5;
+}
+
+@media (max-width: 480px) {
+  .letter-card .final-words {
+    max-width: 100%;
+    font-size: 22px;
+    line-height: 1.55;
+  }
+}
