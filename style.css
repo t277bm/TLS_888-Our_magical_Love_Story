@@ -963,3 +963,12 @@ footer {
     line-height: 1.55;
   }
 }
+/* Уменьшаем расстояние между письмом и финалом */
+.letter {
+  padding-bottom: 35px;
+}
+
+footer {
+  padding-top: 30px;
+}
+
