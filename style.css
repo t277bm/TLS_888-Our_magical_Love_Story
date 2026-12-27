@@ -905,3 +905,6 @@ footer {
 .polaroids{max-width:450px}
 .clip.february{max-width:86%}
 .clip.march{width:292px;max-width:86%}
+
+.clip.april{width:292px;max-width:86%}
+.clip.april video{aspect-ratio:9/16}
