@@ -123,3 +123,11 @@
 /* Письмо — финал истории */
 .letter{padding-top:100px;padding-bottom:100px}
 .letter-card{outline:1px solid #e7b9cb;outline-offset:8px;border-radius:4px}
+
+/* Глава 01: фото целиком, без обрезки */
+.visual.whole{height:auto;min-height:0;max-height:none;background:none}
+.visual.whole img{height:auto;transform:none!important}
+.visual.whole:after{display:none}
+.visual.whole b{position:static;display:block;padding:12px 20px;color:#a84f75}
+.visual.whole+.copy{margin-top:8px}
+@media(min-width:760px){.visual.whole{height:auto;min-height:0;top:14vh}.visual.whole+.copy{margin:0 0 0 24px}}
