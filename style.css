@@ -131,3 +131,4 @@
 .visual.whole b{position:static;display:block;padding:12px 20px;color:#a84f75}
 .visual.whole+.copy{margin-top:8px}
 @media(min-width:760px){.visual.whole{height:auto;min-height:0;top:14vh}.visual.whole+.copy{margin:0 0 0 24px}}
+@media(min-width:760px){.reverse .visual.whole+.copy{margin:0 24px 0 0}}
