@@ -1014,3 +1014,52 @@ html {
     height: 44px;
   }
 }
+
+/* Секретное послание для Саи */
+.secret-surprise {
+  display: block;
+  margin: 22px auto 8px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e7b9cb;
+  border-radius: 50%;
+  background: #fff5f9;
+  color: #c56f91;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #a85e7925;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.secret-surprise:hover {
+  transform: scale(1.12);
+  background: #fce4ee;
+}
+
+.secret-message {
+  max-width: 90%;
+  margin: 12px auto 22px;
+  color: #a65b78;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  animation: secretAppear .7s ease both;
+}
+
+.secret-message[hidden] {
+  display: none !important;
+}
+
+@keyframes secretAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
