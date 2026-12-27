@@ -567,3 +567,334 @@ footer {
     padding: 30px 23px;
   }
 }
+
+/* ===== TLS — ROMANTIC ORNAMENTAL EDITION ===== */
+
+:root {
+  --ornament: #d49ab0;
+  --ornament-light: #f0d5e0;
+  --ornament-dark: #a95779;
+}
+
+/* Объёмная типографика */
+.intro h2,
+.memory h2,
+.gallery h2,
+.copy h2,
+.letter h2 {
+  text-shadow: 0 5px 22px #b76d8525;
+  letter-spacing: -0.5px;
+}
+
+.body,
+.month-text,
+.copy p:not(.date-label) {
+  text-wrap: pretty;
+  text-shadow: 0 1px 0 #ffffffaa;
+}
+
+/* Декоративные рамки месяцев */
+.month {
+  position: relative;
+  isolation: isolate;
+  padding: 24px 10px 38px;
+}
+
+.month::before,
+.month::after {
+  content: "❧";
+  position: absolute;
+  z-index: -1;
+  color: var(--ornament);
+  opacity: .35;
+  font: 90px "Cormorant Garamond", serif;
+  pointer-events: none;
+}
+
+.month::before {
+  top: 5px;
+  left: -5px;
+  transform: rotate(-35deg);
+}
+
+.month::after {
+  bottom: 0;
+  right: -5px;
+  transform: rotate(145deg);
+}
+
+/* Заголовки с расходящимися линиями */
+.month h3 {
+  position: relative;
+  display: table;
+  margin: 0 auto 28px;
+  padding: 14px 30px;
+  border-top: 1px solid var(--ornament);
+  border-bottom: 1px solid var(--ornament);
+  text-shadow: 0 4px 18px #bd829933;
+}
+
+.month h3::before,
+.month h3::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 42px;
+  height: 17px;
+  border-top: 1px solid var(--ornament);
+  border-bottom: 1px solid var(--ornament);
+}
+
+.month h3::before {
+  right: 100%;
+  border-radius: 0 70% 0 0;
+  transform: skewY(-18deg);
+}
+
+.month h3::after {
+  left: 100%;
+  border-radius: 70% 0 0 0;
+  transform: skewY(18deg);
+}
+
+/* Текст — как на страницах романтического журнала */
+.month-text {
+  position: relative;
+  padding: 20px 18px;
+  margin: 0 auto 30px;
+  border-left: 1px solid #e7bdcd;
+  border-right: 1px solid #e7bdcd;
+  background: linear-gradient(
+    110deg,
+    #fff9fc,
+    #ffffff,
+    #fff7fa
+  );
+  box-shadow: 0 12px 34px #a75f7910;
+  font-size: clamp(18px, 4.4vw, 21px);
+  line-height: 1.85;
+  color: #876273;
+}
+
+.month-text::before,
+.month-text::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 85px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ornament),
+    transparent
+  );
+  transform: translateX(-50%);
+}
+
+.month-text::before { top: 0; }
+.month-text::after { bottom: 0; }
+
+/* Особое оформление цитат */
+.month-wish {
+  border: 1px solid #f0d4df;
+  border-radius: 45% 12px 45% 12px;
+  background: linear-gradient(120deg, #fff1f6, #fffafd);
+  box-shadow: 0 12px 30px #c77d9b20;
+  padding: 25px 20px;
+}
+
+.month-wish::before {
+  content: "♡   ✧   ♡";
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  margin-bottom: 12px;
+  background: none;
+  transform: none;
+  color: var(--ornament-dark);
+  font-size: 15px;
+  letter-spacing: 5px;
+}
+
+/* Фотоальбом */
+.slot {
+  box-shadow:
+    0 14px 32px #9b5a7425,
+    0 2px 6px #9b5a7410;
+  transition:
+    transform .6s ease,
+    box-shadow .6s ease;
+}
+
+.slot:nth-child(3n) {
+  transform: rotate(.8deg);
+}
+
+.slot:nth-child(4n) {
+  transform: rotate(-.7deg);
+}
+
+.slot:active {
+  transform: scale(.97);
+}
+
+/* Карточки глав */
+.copy {
+  border: 1px solid #f0dce4;
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #fffafd 65%,
+    #fff3f8
+  );
+  box-shadow: 0 22px 65px #9b5a7420;
+}
+
+.copy::before,
+.copy::after {
+  content: "";
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ornament);
+  opacity: .65;
+}
+
+.copy::before {
+  top: 10px;
+  left: 10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.copy::after {
+  right: 10px;
+  bottom: 10px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Декоративные разделители */
+.intro::after,
+.memory::after,
+.gallery::after {
+  content: "✧  ─────────  ♡  ─────────  ✧";
+  display: block;
+  max-width: 330px;
+  margin: 48px auto 0;
+  color: var(--ornament);
+  font: 14px "Cormorant Garamond", serif;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* Финальное письмо */
+.letter {
+  background: radial-gradient(
+    ellipse at top,
+    #ffffff,
+    #fbe7ef 55%,
+    #f7dce7
+  );
+}
+
+.letter-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e6bdcc;
+  background: linear-gradient(
+    145deg,
+    #fffdfd,
+    #fff7fa 55%,
+    #ffffff
+  );
+  box-shadow: 0 26px 75px #a85e7928;
+}
+
+.letter-card::before,
+.letter-card::after {
+  content: "❧";
+  position: absolute;
+  color: var(--ornament);
+  opacity: .35;
+  font: 75px "Cormorant Garamond", serif;
+}
+
+.letter-card::before {
+  top: -12px;
+  left: 8px;
+  transform: rotate(-35deg);
+}
+
+.letter-card::after {
+  bottom: -12px;
+  right: 8px;
+  transform: rotate(145deg);
+}
+
+/* Анимация появления */
+@keyframes romanticReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .month.reveal.visible .month-text {
+    animation: romanticReveal .9s both;
+  }
+
+  .month.reveal.visible .collage {
+    animation: romanticReveal 1s .2s both;
+  }
+
+  .copy.reveal.visible {
+    animation: romanticReveal 1s both;
+  }
+}
+
+/* Мобильная адаптация */
+@media (max-width: 480px) {
+  .month {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .month h3::before,
+  .month h3::after {
+    width: 22px;
+  }
+
+  .month-text {
+    padding: 17px 13px;
+    line-height: 1.8;
+  }
+
+  .month::before,
+  .month::after {
+    font-size: 55px;
+    opacity: .25;
+  }
+}
+
+/* Уважение к настройкам анимации */
+@media (prefers-reduced-motion: reduce) {
+  .month.reveal.visible .month-text,
+  .month.reveal.visible .collage,
+  .copy.reveal.visible {
+    animation: none;
+  }
+
+  .slot {
+    transition: none;
+  }
+}
