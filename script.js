@@ -51,13 +51,15 @@ const yesButton = document.querySelector('.answer-yes');
 const noButton = document.querySelector('.answer-no');
 const callCaption = document.querySelector('.call-caption');
 
-
 yesButton?.addEventListener('click', () => {
   const scene = document.querySelector('.success-scene');
   const question = document.querySelector('.answer-question');
   const buttons = document.querySelector('.answer-buttons');
+  const noTease = document.querySelector('.no-tease');
 
   if (!scene) return;
+
+  if (noTease) noTease.hidden = true;
 
   question.hidden = true;
   buttons.hidden = true;
@@ -70,27 +72,27 @@ yesButton?.addEventListener('click', () => {
     behavior: 'smooth'
   });
 
-  // Романтический дождь из сердечек и лепестков
   const symbols = ['♡', '♥', '✿', '❀', '✧'];
 
   for (let i = 0; i < 65; i++) {
     const particle = document.createElement('span');
     particle.className = 'romantic-particle';
     particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-
     particle.style.left = Math.random() * 100 + 'vw';
     particle.style.animationDuration = (3 + Math.random() * 4) + 's';
     particle.style.animationDelay = Math.random() * 2 + 's';
     particle.style.fontSize = (12 + Math.random() * 18) + 'px';
-
     document.body.appendChild(particle);
-
     particle.addEventListener('animationend', () => particle.remove());
   }
 });
 
 if (noButton) {
+  const noTease = document.querySelector('.no-tease');
+
   const moveNoButton = () => {
+    if (noTease) noTease.hidden = false;
+
     const maxX = Math.max(0, window.innerWidth - noButton.offsetWidth - 24);
     const maxY = Math.max(0, window.innerHeight - noButton.offsetHeight - 24);
 
