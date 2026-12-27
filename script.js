@@ -1,6 +1,6 @@
 const progress=document.querySelector('#progress');
 const reveals=document.querySelectorAll('.reveal');
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.14});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.05});
 reveals.forEach(el=>observer.observe(el));
 const photos=document.querySelectorAll('.visual img');
 function scrollEffects(){
