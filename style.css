@@ -1186,19 +1186,56 @@ html {
     display: none;
   }
 }
-/* Подкол при нажатии «Нет» */
+/* Кокетливый подкол для кнопки «Нет» */
 .no-tease {
-  margin: 20px auto;
-  color: #ad6481;
+  position: relative;
+  width: fit-content;
+  max-width: 90%;
+  margin: 24px auto;
+  padding: 15px 22px;
+
+  color: #a64f75;
   text-align: center;
   font-family: "Cormorant Garamond", serif;
   font-size: 21px;
+  font-weight: 600;
   font-style: italic;
-  animation: secretAppear .6s ease both;
+  line-height: 1.4;
+
+  background: linear-gradient(135deg, #fff8fb, #fce1ec, #fff3f8);
+  border: 1px solid #edbfd0;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 24px #d98eaa35,
+    inset 0 1px 5px #ffffff;
+
+  animation: teasePop .65s cubic-bezier(.2, 1.5, .5, 1) both;
+}
+
+.no-tease::before {
+  content: "♡";
+  display: block;
+  margin-bottom: 5px;
+  font-size: 19px;
+  color: #d47d9f;
 }
 
 .no-tease[hidden] {
   display: none !important;
 }
 
+@keyframes teasePop {
+  0% {
+    opacity: 0;
+    transform: scale(.75) translateY(15px);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
 
