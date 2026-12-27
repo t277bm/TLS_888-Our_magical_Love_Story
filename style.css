@@ -1186,6 +1186,19 @@ html {
     display: none;
   }
 }
+/* Подкол при нажатии «Нет» */
+.no-tease {
+  margin: 20px auto;
+  color: #ad6481;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-style: italic;
+  animation: secretAppear .6s ease both;
+}
 
+.no-tease[hidden] {
+  display: none !important;
+}
 
 
