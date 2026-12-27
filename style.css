@@ -1062,4 +1062,74 @@ html {
   }
 }
 
+/* Волшебное секретное сердечко */
+.secret-surprise {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 28px auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #edb5ca;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe3ed 65%, #f8c9da);
+  color: #c45d83;
+  font-size: 34px;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 0 7px #fceaf1,
+    0 0 25px #e8a4bf80,
+    0 8px 20px #b86c8725;
+
+  animation: secretPulse 2.4s ease-in-out infinite;
+  transition: transform .3s ease;
+}
+
+.secret-surprise::before,
+.secret-surprise::after {
+  position: absolute;
+  color: #d995b0;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.secret-surprise::before {
+  content: "✧";
+  top: -13px;
+  right: -13px;
+}
+
+.secret-surprise::after {
+  content: "✦";
+  bottom: -9px;
+  left: -13px;
+}
+
+.secret-surprise:hover {
+  transform: scale(1.13);
+}
+
+@keyframes secretPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 7px #fceaf1,
+      0 0 20px #e8a4bf55;
+  }
+  50% {
+    box-shadow: 0 0 0 11px #fceaf1,
+      0 0 32px #e8a4bfaa;
+  }
+}
+
+.secret-message {
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff8fb, #fce6ef);
+  box-shadow: 0 8px 25px #b86c871c;
+  font-size: 24px;
+  color: #a64f73;
+}
+
 
