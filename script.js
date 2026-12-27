@@ -16,13 +16,32 @@ button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play(
 // Тап по фото открывает его на весь экран
 const lightbox=document.createElement('dialog');lightbox.className='lightbox';
 const big=document.createElement('img');lightbox.append(big);document.body.append(lightbox);
-lightbox.addEventListener('click',()=>lightbox.close());
+lightbox.addEventListener('click',e=>{if(e.target.tagName!=='VIDEO')lightbox.close()});
 document.addEventListener('click',e=>{
  const img=e.target.closest('.visual img,.polaroid img,.slot img');
  if(img){big.src=img.src;big.alt=img.alt;lightbox.showModal();return}
- if(e.target.closest('a,button,dialog'))return;
+ if(e.target.closest('a,button,dialog,.clip'))return;
  // Тап в любом другом месте — сердечко
  const h=document.createElement('span');h.className='tap-heart';h.textContent='♡';
  h.style.left=(e.clientX-9)+'px';h.style.top=(e.clientY-18)+'px';
  document.body.append(h);setTimeout(()=>h.remove(),1000);
+});
+
+// Видео: играют без звука, пока видны; по тапу открываются со звуком
+const player=document.createElement('video');player.controls=true;player.playsInline=true;
+const closeButton=document.createElement('button');closeButton.className='close';closeButton.textContent='✕';
+let resumeMusic=false;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const watcher=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.5});
+ document.querySelectorAll('.clip video').forEach(v=>watcher.observe(v));
+}
+document.querySelectorAll('.clip').forEach(c=>c.addEventListener('click',()=>{
+ resumeMusic=!audio.paused;audio.pause();
+ player.src=c.querySelector('video').src;big.style.display='none';lightbox.append(player,closeButton);
+ lightbox.showModal();player.play().catch(()=>{});
+}));
+lightbox.addEventListener('close',()=>{
+ if(!player.isConnected)return;
+ player.pause();player.remove();closeButton.remove();big.style.display='';
+ if(resumeMusic)audio.play();
 });
