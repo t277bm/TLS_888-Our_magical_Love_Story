@@ -11,3 +11,18 @@ function scrollEffects(){
 addEventListener('scroll',scrollEffects,{passive:true});addEventListener('resize',scrollEffects);scrollEffects();
 const audio=document.querySelector('#music'),button=document.querySelector('#musicButton');audio.src='music.mp3';
 button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();button.innerHTML='♫ <span>Выключить</span>'}catch(e){button.innerHTML='♫ <span>Добавьте music.mp3</span>'}}else{audio.pause();button.innerHTML='♫ <span>Музыка</span>'}});
+
+
+// Тап по фото открывает его на весь экран
+const lightbox=document.createElement('dialog');lightbox.className='lightbox';
+const big=document.createElement('img');lightbox.append(big);document.body.append(lightbox);
+lightbox.addEventListener('click',()=>lightbox.close());
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.visual img,.polaroid img,.slot img');
+ if(img){big.src=img.src;big.alt=img.alt;lightbox.showModal();return}
+ if(e.target.closest('a,button,dialog'))return;
+ // Тап в любом другом месте — сердечко
+ const h=document.createElement('span');h.className='tap-heart';h.textContent='♡';
+ h.style.left=(e.clientX-9)+'px';h.style.top=(e.clientY-18)+'px';
+ document.body.append(h);setTimeout(()=>h.remove(),1000);
+});
