@@ -426,3 +426,144 @@
     font-size: 19px;
   }
 }
+/* ELEGANT CINEMATIC ROMANCE */
+:root {
+  --paper: #fffaf8;
+  --rose: #c77d91;
+  --deep: #98566b;
+  --ink: #654653;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  background-image:
+    radial-gradient(ellipse at 8% 12%, #f7e7eb66, transparent 34%),
+    radial-gradient(ellipse at 92% 42%, #f4e3e766, transparent 32%);
+}
+
+.hero {
+  background: radial-gradient(
+    ellipse at center,
+    #fffdfb 0%,
+    #fff6f4 45%,
+    #f3dfe4 100%
+  );
+}
+
+.hero h1 {
+  color: #895268;
+  text-shadow: 0 8px 35px #a85f7812;
+}
+
+.hero h1 em,
+h2 em {
+  color: var(--rose);
+}
+
+.start {
+  background: linear-gradient(135deg, #d995a7, #b96f87);
+  box-shadow: 0 12px 32px #b96f8733;
+}
+
+.chapter {
+  background: linear-gradient(180deg, #fffaf8, #f9edf0, #fffaf8);
+}
+
+.visual {
+  box-shadow: 0 22px 65px #8050641c;
+}
+
+.visual img {
+  filter: saturate(.92) contrast(1.02);
+}
+
+.copy {
+  border: 1px solid #f0dce0;
+  background: linear-gradient(145deg, #fffdfb, #fff8f7);
+  box-shadow: 0 22px 65px #80506416;
+}
+
+.memory {
+  background: linear-gradient(145deg, #f8e9ec, #fff8f6, #f5e3e8);
+}
+
+.polaroid {
+  border: 1px solid #f0e2e2;
+  box-shadow: 0 18px 38px #80506420;
+}
+
+.gallery {
+  background: transparent;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.month {
+  padding-top: 30px;
+  margin-top: 75px;
+}
+
+.month:before {
+  content: "✧";
+  display: block;
+  color: #c98b9d;
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.month h3 {
+  color: #805064;
+}
+
+.month-text {
+  line-height: 1.8;
+}
+
+.slot {
+  border: 5px solid #fffdfb;
+  background: linear-gradient(145deg, #f9edf0, #efd9df);
+  box-shadow: 0 12px 28px #80506418;
+}
+
+.year-note {
+  background: radial-gradient(
+    ellipse at center,
+    #fffdfb,
+    #f8e9ed 65%,
+    #fffaf8
+  );
+}
+
+.letter {
+  background: radial-gradient(
+    ellipse at center,
+    #fffdfb,
+    #f6e5e9 65%,
+    #f2dfe4
+  );
+}
+
+.letter-card {
+  background: linear-gradient(145deg, #fffdfb, #fff7f5);
+  border: 1px solid #e7cbd2;
+  box-shadow: 0 25px 75px #80506420;
+}
+
+footer {
+  background: linear-gradient(180deg, #f3e0e5, #edd4dc);
+}
+
+@media (max-width: 480px) {
+  .month {
+    margin-top: 60px;
+  }
+
+  .collage {
+    gap: 7px;
+  }
+
+  .copy {
+    padding: 30px 23px;
+  }
+}
