@@ -124,6 +124,33 @@ secretButton?.addEventListener('click', () => {
   secretButton.textContent = isOpen ? '♡' : '♥';
 });
 
+// Романтический дождь из лепестков
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const petalLayer = document.createElement('div');
+  petalLayer.className = 'petal-layer';
+  petalLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(petalLayer);
+
+  for (let i = 0; i < 12; i++) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (12 + Math.random() * 12) + 's';
+    petal.style.animationDelay = (-Math.random() * 24) + 's';
+    petal.style.setProperty(
+      '--drift',
+      (Math.random() * 160 - 80) + 'px'
+    );
+
+    const size = 8 + Math.random() * 8;
+    petal.style.width = size + 'px';
+    petal.style.height = size * 1.5 + 'px';
+
+    petalLayer.appendChild(petal);
+  }
+}
+
 
 
 
