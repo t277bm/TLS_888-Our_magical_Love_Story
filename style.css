@@ -214,3 +214,74 @@
   .year-note-inner{margin:22px auto}
   .year-note-inner p{line-height:1.65}
 }
+
+/* Финальный вопрос и кнопки ответа */
+.answer-area {
+  margin: 28px auto 24px;
+  max-width: 420px;
+}
+
+.answer-question {
+  margin: 0 0 18px;
+  color: #916c7c;
+  font: italic 22px "Cormorant Garamond", serif;
+}
+
+.answer-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 48px;
+}
+
+.answer-yes,
+.answer-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  padding: 12px 24px;
+  border: 1px solid #d9a0b6;
+  border-radius: 30px;
+  background: #fceaf1;
+  color: #a84f75;
+  font: 600 14px Manrope, sans-serif;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.answer-yes:hover {
+  background: #f6dce7;
+  transform: translateY(-2px);
+}
+
+.answer-no {
+  background: #fff;
+  border-color: #d8c5cc;
+}
+
+.answer-no.is-running {
+  position: fixed;
+  z-index: 1000;
+  transition: left .16s ease, top .16s ease;
+}
+
+.call-caption {
+  margin: 18px 0 0;
+  color: #916c7c;
+  font: italic 17px "Cormorant Garamond", serif;
+}
+
+.call-caption a {
+  display: block;
+  margin-top: 5px;
+  color: #a84f75;
+  text-decoration: none;
+  font: 600 14px Manrope, sans-serif;
+}
+
+.back-to-top {
+  display: inline-block;
+  margin-top: 8px;
+}
