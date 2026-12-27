@@ -1131,5 +1131,14 @@ html {
   font-size: 24px;
   color: #a64f73;
 }
-
+.secret-hint {
+  display: block;
+  margin: 10px auto 18px;
+  text-align: center;
+  color: #b77a91;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 1px;
+}
 
