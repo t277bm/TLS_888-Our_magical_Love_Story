@@ -898,3 +898,10 @@ footer {
     transition: none;
   }
 }
+
+/* Фотографии чуть меньше */
+.collage{width:86%;margin-left:auto;margin-right:auto;grid-auto-rows:clamp(40px,11.2vw,83px)}
+.visual.whole{width:86%;margin-left:auto;margin-right:auto}
+.polaroids{max-width:450px}
+.clip.february{max-width:86%}
+.clip.march{width:292px;max-width:86%}
