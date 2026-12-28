@@ -158,7 +158,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 
 // Счётчик дней вместе (по времени Бишкека, UTC+6)
-for (const [id, start] of [['daysOfficial', '2026-05-29'], ['daysMet', '2024-10-02']]) {
+for (const [id, start] of [['daysOfficial', '2026-05-29'], ['daysMet', '2024-10-02'], ['daysTalk', '2026-01-01']]) {
   const el = document.getElementById(id);
   if (el) el.textContent = Math.floor((Date.now() - Date.parse(start + 'T00:00:00+06:00')) / 864e5);
 }
