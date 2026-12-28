@@ -181,8 +181,7 @@ if (lock) {
   const unlock = () => {
     lock.remove();
     document.documentElement.classList.remove('locked');
-    try { sessionStorage.setItem('unlocked', '1'); } catch {}
-    // Музыка включается сама. Если браузер не даёт (страницу обновили), то с первого касания
+    // Музыка включается сама. Если браузер не даёт, то с первого касания
     playMusic().catch(() => {
       document.addEventListener('click', e => {
         if (!e.target.closest('#musicButton, .clip') && audio.paused) playMusic().catch(() => {});
@@ -195,10 +194,12 @@ if (lock) {
     input.value = '';
     document.getElementById('lockError').textContent = 'Не тот код, попробуй ещё 🙈';
   });
-  let opened = false;
-  try { opened = sessionStorage.getItem('unlocked') === '1'; } catch {}
-  if (opened) unlock();
-  else document.documentElement.classList.add('locked');
+  // Каждое открытие или обновление начинается сначала: замок и верх страницы
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  scrollTo(0, 0);
+  document.documentElement.classList.add('locked');
+  addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 }
 
 // Квиз: первый вариант в каждом списке — правильный, на экране порядок перемешивается
