@@ -1275,3 +1275,6 @@ html.locked,html.locked body{overflow:hidden}
 .lock-card button{padding:13px 34px;border:0;border-radius:999px;background:#c77d91;color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer}
 html.locked .floating-top{display:none!important}
 .lock-card .lock-hint{margin-top:-8px;font:italic 18px "Cormorant Garamond",serif;color:#a95779}
+
+.clip.september{width:292px;max-width:86%}
+.clip.september video{aspect-ratio:3/4}
