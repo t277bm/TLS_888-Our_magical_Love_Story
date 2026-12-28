@@ -10,7 +10,10 @@ function scrollEffects(){
 }
 addEventListener('scroll',scrollEffects,{passive:true});addEventListener('resize',scrollEffects);scrollEffects();
 const audio=document.querySelector('#music'),button=document.querySelector('#musicButton');audio.src='music.mp3';
-button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();button.innerHTML='♫ <span>Выключить</span>'}catch(e){button.innerHTML='♫ <span>Добавьте music.mp3</span>'}}else{audio.pause();button.innerHTML='♫ <span>Музыка</span>'}});
+const playMusic=()=>audio.play();
+audio.addEventListener('play',()=>{button.innerHTML='♫ <span>Выключить</span>'});
+audio.addEventListener('pause',()=>{button.innerHTML='♫ <span>Включить</span>'});
+button.addEventListener('click',()=>{if(audio.paused)playMusic().catch(()=>{});else audio.pause()});
 
 
 // Тап по фото открывает его на весь экран
@@ -179,17 +182,23 @@ if (lock) {
     lock.remove();
     document.documentElement.classList.remove('locked');
     try { sessionStorage.setItem('unlocked', '1'); } catch {}
+    // Музыка включается сама. Если браузер не даёт (страницу обновили), то с первого касания
+    playMusic().catch(() => {
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#musicButton, .clip') && audio.paused) playMusic().catch(() => {});
+      }, { once: true });
+    });
   };
-  let opened = false;
-  try { opened = sessionStorage.getItem('unlocked') === '1'; } catch {}
-  if (opened) unlock();
-  else document.documentElement.classList.add('locked');
   document.getElementById('lockForm').addEventListener('submit', e => {
     e.preventDefault();
     if (input.value === '888') return unlock();
     input.value = '';
     document.getElementById('lockError').textContent = 'Не тот код, попробуй ещё 🙈';
   });
+  let opened = false;
+  try { opened = sessionStorage.getItem('unlocked') === '1'; } catch {}
+  if (opened) unlock();
+  else document.documentElement.classList.add('locked');
 }
 
 // Квиз: первый вариант в каждом списке — правильный, на экране порядок перемешивается
