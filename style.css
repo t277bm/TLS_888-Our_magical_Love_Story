@@ -1281,3 +1281,11 @@ html.locked .floating-top{display:none!important}
 
 .clip.november{width:100%;max-width:86%}
 .clip.november video{aspect-ratio:16/9;width:100%}
+
+.goals{padding:80px 16px 20px;text-align:center}
+.goals-list{list-style:none;max-width:440px;margin:24px auto 0;padding:0;display:grid;gap:10px;text-align:left}
+.goals-list li{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border:1px solid #f0d5e0;border-radius:18px;box-shadow:0 6px 18px rgba(153,86,107,.1);color:var(--ink);font-size:14px}
+.goals-list li:before{content:"♡";font-size:20px;color:var(--rose)}
+.goals-list li.done:before{content:"♥"}
+.goals-list li.done{color:#a99098;text-decoration:line-through}
+.goals-note{margin-top:18px;font:italic 20px "Cormorant Garamond",serif;color:var(--deep)}
