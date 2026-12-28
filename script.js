@@ -162,3 +162,51 @@ for (const [id, start] of [['daysOfficial', '2026-05-29'], ['daysMet', '2024-10-
   const el = document.getElementById(id);
   if (el) el.textContent = Math.floor((Date.now() - Date.parse(start + 'T00:00:00+06:00')) / 864e5);
 }
+
+// Квиз: первый вариант в каждом списке — правильный, на экране порядок перемешивается
+const quiz = [
+  ['Где была наша первая встреча?', ['ENACTUS, аудитория 3/217', 'В кафе', 'В парке', 'В Германии']],
+  ['Когда началось наше общение?', ['01.01.26', '02.10.24', '14.02.26', '29.05.26']],
+  ['Куда мы поехали на второй встрече?', ['В Чункурчак', 'На Иссык-Куль', 'В Ала-Арчу', 'В кино']],
+  ['Когда начались наши отношения?', ['29.05.26', '08.03.26', '13.01.26', '20.01.26']],
+  ['Что мы сделали в этот день?', ['Подписали договор', 'Улетели в отпуск', 'Пошли на концерт', 'Завели котика']],
+];
+const quizOptions = document.getElementById('quizOptions');
+if (quizOptions) {
+  const step = document.getElementById('quizStep');
+  const question = document.getElementById('quizQuestion');
+  const reply = document.getElementById('quizReply');
+  const addButton = (text, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.addEventListener('click', () => onClick(b));
+    quizOptions.append(b);
+  };
+  const show = n => {
+    quizOptions.replaceChildren();
+    reply.textContent = '';
+    if (n === quiz.length) {
+      step.textContent = '♡';
+      question.textContent = 'Ты помнишь всё!';
+      reply.textContent = 'Твой приз: большие обнимашки и поцелуй. Получить лично 💋';
+      addButton('Пройти ещё раз', () => show(0));
+      return;
+    }
+    const [text, answers] = quiz[n];
+    step.textContent = `${n + 1} из ${quiz.length}`;
+    question.textContent = text;
+    [...answers].sort(() => Math.random() - 0.5).forEach(answer => addButton(answer, b => {
+      if (answer !== answers[0]) {
+        b.classList.add('wrong');
+        reply.textContent = 'Не-а, попробуй ещё 🙈';
+        return;
+      }
+      b.classList.add('right');
+      reply.textContent = 'Верно ♡';
+      quizOptions.querySelectorAll('button').forEach(x => (x.disabled = true));
+      setTimeout(() => show(n + 1), 900);
+    }));
+  };
+  show(0);
+}
