@@ -157,10 +157,39 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 
 
-// Счётчик дней вместе (по времени Бишкека, UTC+6)
-for (const [id, start] of [['daysOfficial', '2026-05-29'], ['daysMet', '2024-10-02'], ['daysTalk', '2026-01-01']]) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = Math.floor((Date.now() - Date.parse(start + 'T00:00:00+06:00')) / 864e5);
+// Живой таймер (по времени Бишкека, UTC+6)
+const counters = [['daysMet', '2024-10-02'], ['daysTalk', '2026-01-01'], ['daysOfficial', '2026-05-29']];
+const pad = n => String(n).padStart(2, '0');
+const tick = () => counters.forEach(([id, start]) => {
+  const days = document.getElementById(id);
+  const time = document.getElementById(id + 'Time');
+  if (!days || !time) return;
+  const sec = Math.floor((Date.now() - Date.parse(start + 'T00:00:00+06:00')) / 1000);
+  days.textContent = Math.floor(sec / 86400);
+  time.textContent = `${pad(Math.floor(sec / 3600) % 24)}:${pad(Math.floor(sec / 60) % 60)}:${pad(sec % 60)}`;
+});
+tick();
+setInterval(tick, 1000);
+
+// Замок на входе (уютный эффект, а не настоящая защита)
+const lock = document.getElementById('lock');
+if (lock) {
+  const input = document.getElementById('lockInput');
+  const unlock = () => {
+    lock.remove();
+    document.documentElement.classList.remove('locked');
+    try { sessionStorage.setItem('unlocked', '1'); } catch {}
+  };
+  let opened = false;
+  try { opened = sessionStorage.getItem('unlocked') === '1'; } catch {}
+  if (opened) unlock();
+  else document.documentElement.classList.add('locked');
+  document.getElementById('lockForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (input.value === '888') return unlock();
+    input.value = '';
+    document.getElementById('lockError').textContent = 'Не тот код, попробуй ещё 🙈';
+  });
 }
 
 // Квиз: первый вариант в каждом списке — правильный, на экране порядок перемешивается

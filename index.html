@@ -5,9 +5,19 @@
 <meta name="theme-color" content="#fff3f7"><title>Наша большая и волшебная история любви ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm">
+    <p class="lock-heart">♡</p>
+    <h2>Только для тебя</h2>
+    <p>Введи три цифры, чтобы открыть нашу историю</p>
+    <input id="lockInput" type="password" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Пароль из трёх цифр" placeholder="• • •">
+    <p class="lock-error" id="lockError" aria-live="polite"></p>
+    <button type="submit">Открыть</button>
+  </form>
+</div>
 <div class="progress"><span id="progress"></span></div>
 <button id="musicButton" class="music">♫ <span>Музыка</span></button><audio id="music" loop></audio>
 <section class="hero" id="top">
@@ -24,9 +34,9 @@
   <p class="eyebrow reveal">САЙЧОНОЧЕК, ЭТО НЕ ПРОСТО ДАТЫ — ЭТО СУДЬБОНОСНЫЕ ДНИ</p><h2 class="reveal">Некоторые встречи становятся <em>началом</em> чего-то.</h2>
   <p class="body reveal">Эта страница — наш маленький мир, собранный из наших моментов, улыбок, случайностей и чувств. Здесь каждая фотография хранит свою историю.</p><div class="heart">♡</div>
   <div class="together">
-    <div><b id="daysMet">…</b><span>с первой встречи<br>02.10.24</span></div>
-    <div><b id="daysTalk">…</b><span>с начала общения<br>01.01.26</span></div>
-    <div><b id="daysOfficial">…</b><span>с начала отношений<br>29.05.26</span></div>
+    <div><b id="daysMet">…</b><i id="daysMetTime">00:00:00</i><span>с первой встречи<br>02.10.24</span></div>
+    <div><b id="daysTalk">…</b><i id="daysTalkTime">00:00:00</i><span>с начала общения<br>01.01.26</span></div>
+    <div><b id="daysOfficial">…</b><i id="daysOfficialTime">00:00:00</i><span>с начала отношений<br>29.05.26</span></div>
   </div>
 </section>
 <section class="chapter" id="chapter1">
@@ -520,5 +530,5 @@
   <small>СОЗДАНО С ЛЮБОВЬЮ · 2024 — ∞</small>
 </footer>
 <a href="#top" class="floating-top" aria-label="Наверх">↑</a>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body></html>
