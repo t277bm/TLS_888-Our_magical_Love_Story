@@ -1274,3 +1274,4 @@ html.locked,html.locked body{overflow:hidden}
 .lock-card .lock-error{min-height:20px;margin:10px 0;color:#b94f7b}
 .lock-card button{padding:13px 34px;border:0;border-radius:999px;background:#c77d91;color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer}
 html.locked .floating-top{display:none!important}
+.lock-card .lock-hint{margin-top:-8px;font:italic 18px "Cormorant Garamond",serif;color:#a95779}
