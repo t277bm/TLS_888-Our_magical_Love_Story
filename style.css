@@ -1241,3 +1241,13 @@ html {
 
 .clip.july{width:292px;max-width:86%}
 .clip.july video{aspect-ratio:3/4}
+
+.together{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:34px}
+.together div{flex:1 1 140px;max-width:220px;padding:18px 12px;text-align:center;background:var(--paper);border:1px solid #f0d5e0;border-radius:22px;box-shadow:0 8px 24px rgba(153,86,107,.12)}
+.together b{display:block;font:600 46px/1 "Cormorant Garamond",serif;color:var(--deep)}
+.together span{display:block;margin-top:8px;font-size:12px;line-height:1.6;color:var(--ink)}
+.month-nav{position:sticky;top:60px;z-index:20;display:flex;gap:8px;overflow-x:auto;max-width:100%;margin:0 auto 24px;padding:8px;background:rgba(255,250,248,.94);border:1px solid #f0d5e0;border-radius:999px;scrollbar-width:none;width:fit-content}
+.month-nav::-webkit-scrollbar{display:none}
+.month-nav a{flex:none;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--deep);text-decoration:none;background:#fdeef3}
+.month-nav a:active{background:var(--rose);color:#fff}
+.month{scroll-margin-top:120px}
