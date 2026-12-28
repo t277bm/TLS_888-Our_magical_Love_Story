@@ -1278,3 +1278,6 @@ html.locked .floating-top{display:none!important}
 
 .clip.september{width:292px;max-width:86%}
 .clip.september video{aspect-ratio:3/4}
+
+.clip.november{width:100%;max-width:86%}
+.clip.november video{aspect-ratio:16/9;width:100%}
