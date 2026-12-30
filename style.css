@@ -1289,3 +1289,6 @@ html.locked .floating-top{display:none!important}
 .goals-list li.done:before{content:"♥"}
 .goals-list li.done{color:#a99098;text-decoration:line-through}
 .goals-note{margin-top:18px;font:italic 20px "Cormorant Garamond",serif;color:var(--deep)}
+
+.clip.december{width:100%;max-width:86%}
+.clip.december video{aspect-ratio:16/9;width:100%}
